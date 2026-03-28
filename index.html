@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSUHS CEE 2026 Master Course | Whitecoat Achievers</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Premium Fonts: Outfit (Display) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        siteBg: '#030407',
+                        panelBg: '#0A0E1A',
+                        panelBorder: '#1A2235',
+                        textPrimary: '#F8FAFC',
+                        textSecondary: '#94A3B8',
+                        brandBlue: '#3B82F6',
+                        brandCyan: '#06B6D4',
+                        brandIndigo: '#6366F1'
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #06B6D4 0deg, #3B82F6 180deg, #6366F1 360deg)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'text-slide': 'text-slide 8s cubic-bezier(0.83, 0, 0.17, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) scale(1.02)' },
+                        },
+                        'text-slide': {
+                            '0%, 25%': { transform: 'translateY(0%)' },
+                            '33%, 58%': { transform: 'translateY(-33.33%)' },
+                            '66%, 91%': { transform: 'translateY(-66.66%)' },
+                            '100%': { transform: 'translateY(0%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Setup */
+        body {
+            background-color: #030407;
+            color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: rgba(6, 182, 212, 0.3);
+            color: #ffffff;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030407; }
+        ::-webkit-scrollbar-thumb { background: #1A2235; border-radius: 10px; border: 2px solid #030407; }
+        ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+
+        /* Complex Grid Background */
+        .bg-grid-complex {
+            background-size: 60px 60px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            mask-image: radial-gradient(ellipse at top, black 20%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top, black 20%, transparent 80%);
+        }
+
+        /* Ambient Lights */
+        .ambient-glow-1 {
+            position: absolute; top: -20%; left: -10%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+            z-index: -1; pointer-events: none; mix-blend-mode: screen;
+        }
+        .ambient-glow-2 {
+            position: absolute; top: 30%; right: -20%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 60%);
+            z-index: -1; pointer-events: none; mix-blend-mode: screen;
+        }
+
+        /* Typography */
+        .text-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #00F5FF 0%, #06B6D4 50%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShine 4s linear infinite;
+        }
+        @keyframes textShine { to { background-position: 200% center; } }
+
+        /* Animated Words Carousel */
+        .words-carousel {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            height: 1.1em;
+        }
+        .words-carousel-inner {
+            display: flex;
+            flex-direction: column;
+            animation: text-slide 8s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+        }
+
+        /* UI Cards - Hover Effects */
+        .pro-card {
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .pro-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.5), rgba(99, 102, 241, 0.2), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .pro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 40px -10px rgba(6, 182, 212, 0.15);
+        }
+        .pro-card:hover::after { opacity: 1; }
+        .pro-card:hover .icon-float { transform: translateY(-5px) scale(1.1); color: #06B6D4; }
+        .icon-float { transition: all 0.3s ease; }
+
+        /* Glowing Border Animation */
+        .glow-border-wrap {
+            position: relative;
+            border-radius: 24px;
+            padding: 1px;
+            overflow: hidden;
+        }
+        .glow-border-wrap::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, #06B6D4);
+            animation: spin-slow 4s linear infinite;
+        }
+        .glow-border-content {
+            background: #0A0E1A;
+            border-radius: 23px;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+        }
+
+        /* Buttons */
+        .btn-gradient {
+            background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3), inset 0 1px 1px rgba(255,255,255,0.3);
+        }
+        .btn-gradient::after {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.5), inset 0 1px 1px rgba(255,255,255,0.4);
+        }
+        .btn-gradient:hover::after { left: 100%; }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        
+        /* Floating App Mockup */
+        .app-mockup {
+            border: 8px solid #1A2235;
+            border-radius: 40px;
+            background: #06080F;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .app-notch {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 120px; height: 26px; background: #1A2235;
+            border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; z-index: 20;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .app-notch::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #0A0E1A; border: 1px solid #333; }
+
+        /* Continuous Ticker */
+        .ticker-wrapper { overflow: hidden; display: flex; white-space: nowrap; }
+        .ticker-track { animation: ticker 40s linear infinite; display: flex; gap: 3rem; padding-right: 3rem;}
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* Accordion */
+        .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-body.open { grid-template-rows: 1fr; }
+        .faq-body > div { overflow: hidden; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Ambient Background -->
+    <div class="bg-grid-complex"></div>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Floating Pill Navigation -->
+    <div class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300" id="nav-wrapper">
+        <nav class="bg-panelBg/80 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 flex justify-between items-center shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+            
+            <div class="flex items-center gap-3 pl-4 cursor-pointer">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brandCyan to-brandBlue flex items-center justify-center shadow-lg shadow-brandCyan/20">
+                    <i data-lucide="crosshair" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="font-display font-bold text-lg text-white leading-none hidden sm:block">Whitecoat.</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-bold text-textSecondary bg-white/5 px-6 py-2.5 rounded-full border border-white/5">
+                <a href="#the-shift" class="hover:text-white transition-colors">The Master Exam</a>
+                <a href="#curriculum" class="hover:text-white transition-colors">Arsenal</a>
+                <a href="#compare" class="hover:text-white transition-colors">Compare</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+            </div>
+
+            <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/courses/820872" target="_blank" class="btn-gradient px-6 py-2.5 rounded-full text-sm font-bold">
+                Enroll 2026 Batch
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- 1. HERO SECTION (High Conversion & Dynamic) -->
+        <section class="relative min-h-[100vh] flex flex-col justify-center pt-32 pb-20 px-6">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left relative z-10">
+                    <div class="reveal-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brandCyan/30 bg-brandCyan/10 text-brandCyan text-xs font-bold uppercase tracking-wider mb-8 shadow-[0_0_20px_rgba(6,182,212,0.2)]">
+                        <span class="w-2 h-2 rounded-full bg-brandCyan animate-pulse"></span>
+                        SSUHS Master Curriculum Updated
+                    </div>
+
+                    <h1 class="reveal-up font-display font-extrabold text-[3.5rem] md:text-[5.5rem] lg:text-[6rem] leading-[1.05] tracking-tight mb-6">
+                        One Master Exam. <br>
+                        <span class="text-gradient-primary">
+                            Infinite 
+                            <span class="words-carousel text-white">
+                                <span class="words-carousel-inner">
+                                    <span class="text-gradient-primary pb-2">Careers.</span>
+                                    <span class="text-gradient-primary pb-2">Futures.</span>
+                                    <span class="text-gradient-primary pb-2">Paths.</span>
+                                </span>
+                            </span>
+                        </span>
+                    </h1>
+
+                    <p class="reveal-up delay-100 text-lg md:text-xl text-textSecondary font-medium leading-relaxed mb-10 max-w-2xl">
+                        The old ways are dead. SSUHS has consolidated Nursing, Pharmacy, and Paramedical into a single exam. Prepare for it (plus AIIMS & MNS) with Assam's highest-converting digital ecosystem.
+                    </p>
+
+                    <div class="reveal-up delay-200 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/courses/820872" target="_blank" class="btn-gradient px-10 py-5 rounded-xl text-lg font-bold flex items-center justify-center gap-3 w-full sm:w-auto group">
+                            Secure Your Seat 
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="https://wa.me/917002481990" target="_blank" class="btn-glass px-10 py-5 rounded-xl text-lg font-bold flex items-center justify-center gap-3 w-full sm:w-auto">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-brandCyan"></i>
+                            Free Expert Counsel
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visuals (Dynamic Counters) -->
+                <div class="lg:col-span-5 reveal-up delay-300 relative">
+                    <!-- Glow behind cards -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brandCyan to-brandBlue opacity-20 blur-[100px] rounded-full pointer-events-none"></div>
+                    
+                    <div class="grid grid-cols-2 gap-5 relative z-10">
+                        <div class="pro-card p-8 flex flex-col justify-center text-center items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4 text-brandBlue icon-float"><i data-lucide="users" class="w-6 h-6"></i></div>
+                            <h3 class="font-display font-black text-5xl text-white mb-1 tracking-tight flex items-center justify-center">
+                                <span class="counter" data-target="15000">0</span>+
+                            </h3>
+                            <p class="text-[11px] text-textSecondary font-bold uppercase tracking-widest mt-2">Active Students</p>
+                        </div>
+                        
+                        <div class="pro-card p-8 flex flex-col justify-center text-center items-center">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4 text-brandIndigo icon-float"><i data-lucide="award" class="w-6 h-6"></i></div>
+                            <h3 class="font-display font-black text-5xl text-white mb-1 tracking-tight flex items-center justify-center">
+                                <span class="counter" data-target="15">0</span>+
+                            </h3>
+                            <p class="text-[11px] text-textSecondary font-bold uppercase tracking-widest mt-2">Degrees Unlocked</p>
+                        </div>
+                        
+                        <div class="glow-border-wrap col-span-2">
+                            <div class="glow-border-content p-8 flex items-center justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                                        <p class="text-xs text-brandCyan font-bold uppercase tracking-widest">Early Bird Pricing</p>
+                                    </div>
+                                    <div class="flex items-end gap-3">
+                                        <span class="font-display font-black text-5xl text-white leading-none">₹1,499</span>
+                                        <span class="text-lg text-textSecondary line-through font-bold mb-1">₹7,999</span>
+                                    </div>
+                                </div>
+                                <div class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
+                                    <i data-lucide="lock" class="w-6 h-6 text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. INFINITE TICKER -->
+        <div class="border-y border-panelBorder bg-panelBg/80 backdrop-blur-xl py-5 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+            <div class="ticker-wrapper">
+                <div class="ticker-track text-sm font-black text-textSecondary uppercase tracking-[0.2em]">
+                    <span><span class="text-brandCyan">★</span> ONE MASTER EXAM</span>
+                    <span class="text-white">B.SC NURSING (4YRS)</span>
+                    <span class="text-white">B.PHARM</span>
+                    <span>D.PHARM</span>
+                    <span>BPT (PHYSIOTHERAPY)</span>
+                    <span><span class="text-brandIndigo">★</span> AIIMS NURSING</span>
+                    <span>ARMY NURSING (MNS)</span>
+                    <span>RADIOGRAPHY</span>
+                    <span>MLT</span>
+                    <span>OT TECH</span>
+                    <span><span class="text-brandCyan">★</span> ONE MASTER EXAM</span>
+                    <span class="text-white">B.SC NURSING (4YRS)</span>
+                    <span class="text-white">B.PHARM</span>
+                    <span>D.PHARM</span>
+                    <span>BPT (PHYSIOTHERAPY)</span>
+                    <span><span class="text-brandIndigo">★</span> AIIMS NURSING</span>
+                    <span>ARMY NURSING (MNS)</span>
+                    <span>RADIOGRAPHY</span>
+                    <span>MLT</span>
+                    <span>OT TECH</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. THE SHIFT (Educational / Problem Section) -->
+        <section id="the-shift" class="py-32 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-16 items-center">
+                    
+                    <div class="lg:col-span-5 reveal-up">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-red-500/10 text-red-400 text-[10px] font-bold uppercase tracking-widest mb-6 border border-red-500/20">
+                            <i data-lucide="alert-circle" class="w-3 h-3"></i> Critical Update
+                        </div>
+                        <h2 class="font-display font-extrabold text-4xl md:text-5xl text-white leading-tight mb-8">
+                            The era of multiple entrance exams is <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800 line-through decoration-white/30">over.</span>
+                        </h2>
+                        <div class="space-y-6 text-textSecondary text-lg leading-relaxed font-medium">
+                            <p>
+                                SSUHS has consolidated the chaotic admission process. Today, there is strictly <strong class="text-white">One Master Entrance Examination (CEE)</strong> for all major courses.
+                            </p>
+                            <p>
+                                Your performance in this single 150-mark paper dictates your entire career. Centralized counseling allocates you to B.Sc Nursing, Pharmacy, or 10+ Paramedical degrees based purely on your state rank. The competition has never been higher.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                        <!-- Paper Pattern -->
+                        <div class="sm:col-span-2 pro-card p-10 reveal-up">
+                            <div class="flex justify-between items-start mb-10">
+                                <div>
+                                    <h3 class="font-display font-bold text-3xl text-white mb-2">Master Paper Pattern</h3>
+                                    <p class="text-sm text-textSecondary font-medium">Strictly Class 11 & 12 Science (PCB)</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-brandCyan/10 flex items-center justify-center border border-brandCyan/20">
+                                    <i data-lucide="file-check-2" class="w-6 h-6 text-brandCyan"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-6 border-b border-panelBorder pb-10 mb-8">
+                                <div class="text-center">
+                                    <p class="text-[10px] text-textSecondary uppercase tracking-widest font-bold mb-2">Physics</p>
+                                    <p class="font-display text-5xl text-white font-black tracking-tight">50</p>
+                                </div>
+                                <div class="text-center border-x border-panelBorder">
+                                    <p class="text-[10px] text-textSecondary uppercase tracking-widest font-bold mb-2">Chemistry</p>
+                                    <p class="font-display text-5xl text-white font-black tracking-tight">50</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-[10px] text-textSecondary uppercase tracking-widest font-bold mb-2">Biology</p>
+                                    <p class="font-display text-5xl text-white font-black tracking-tight">50</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center bg-green-500/5 border border-green-500/10 p-4 rounded-xl">
+                                <span class="text-white font-bold text-sm">Total Questions: 150</span>
+                                <span class="text-green-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> No Negative Marking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. US VS THEM (Comparison Section) -->
+        <section id="compare" class="py-24 px-6 bg-panelBg border-y border-panelBorder relative overflow-hidden">
+            <div class="ambient-glow-2 bg-brandIndigo/5"></div>
+            <div class="max-w-5xl mx-auto">
+                <div class="reveal-up text-center mb-16">
+                    <h2 class="font-display font-extrabold text-4xl md:text-5xl text-white mb-4">The Unfair <span class="text-gradient-primary">Advantage.</span></h2>
+                    <p class="text-textSecondary text-lg font-medium">Why smart students are ditching offline coaching for Whitecoat.</p>
+                </div>
+
+                <div class="reveal-up pro-card overflow-hidden">
+                    <!-- Table Header -->
+                    <div class="grid grid-cols-3 bg-[#0B0E1A] p-6 border-b border-panelBorder">
+                        <div class="col-span-1 text-xs font-bold text-textSecondary uppercase tracking-widest">Features</div>
+                        <div class="col-span-1 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">Local Offline Coaching</div>
+                        <div class="col-span-1 text-xs font-black text-brandCyan uppercase tracking-widest text-center">Whitecoat App</div>
+                    </div>
+                    
+                    <!-- Table Rows -->
+                    <div class="divide-y divide-panelBorder">
+                        <div class="grid grid-cols-3 p-6 items-center hover:bg-white/5 transition-colors">
+                            <div class="col-span-1 text-white font-semibold text-sm md:text-base">Focus Area</div>
+                            <div class="col-span-1 text-slate-500 text-center text-sm font-medium">Generic NEET Pattern</div>
+                            <div class="col-span-1 text-brandCyan text-center font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Strictly SSUHS + AIIMS</div>
+                        </div>
+                        <div class="grid grid-cols-3 p-6 items-center hover:bg-white/5 transition-colors">
+                            <div class="col-span-1 text-white font-semibold text-sm md:text-base">Content Delivery</div>
+                            <div class="col-span-1 text-slate-500 text-center text-sm font-medium">Outdated Pen-drives</div>
+                            <div class="col-span-1 text-brandCyan text-center font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Live & Regular Updates</div>
+                        </div>
+                        <div class="grid grid-cols-3 p-6 items-center hover:bg-white/5 transition-colors">
+                            <div class="col-span-1 text-white font-semibold text-sm md:text-base">Testing Environment</div>
+                            <div class="col-span-1 text-slate-500 text-center text-sm font-medium">Offline Paper Tests</div>
+                            <div class="col-span-1 text-brandCyan text-center font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Real-time State Ranking</div>
+                        </div>
+                        <div class="grid grid-cols-3 p-6 items-center bg-brandBlue/5">
+                            <div class="col-span-1 text-white font-bold text-sm md:text-base">Total Cost</div>
+                            <div class="col-span-1 text-red-400/50 text-center text-lg font-bold line-through">₹30,000+</div>
+                            <div class="col-span-1 text-white text-center font-display font-black text-2xl md:text-3xl">₹1,499</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CURRICULUM / FEATURES (Bento Hover Effects) -->
+        <section id="curriculum" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="reveal-up mb-20 md:flex justify-between items-end">
+                    <div>
+                        <span class="text-brandCyan font-bold uppercase tracking-widest text-xs mb-4 block">The Arsenal</span>
+                        <h2 class="font-display font-extrabold text-4xl md:text-6xl text-white">Engineered to <br> Dominate.</h2>
+                    </div>
+                    <p class="text-textSecondary mt-6 md:mt-0 max-w-sm text-lg">Everything required to secure a top 100 rank, packed into one seamless application.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="pro-card p-10 reveal-up flex flex-col min-h-[350px] group">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-8 icon-float text-brandBlue">
+                            <i data-lucide="play" class="w-8 h-8 fill-current opacity-20"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-3xl text-white mb-4">Conceptual Masterclasses</h3>
+                        <p class="text-textSecondary font-medium leading-relaxed mb-auto text-lg">High-yield video lectures covering every nuance of Class 11 & 12 PCB. Zero fluff, purely exam-oriented.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="pro-card p-10 reveal-up delay-100 flex flex-col min-h-[350px] group">
+                        <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-8 icon-float text-brandIndigo">
+                            <i data-lucide="file-text" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-3xl text-white mb-4">Topper's PDF Vault</h3>
+                        <p class="text-textSecondary font-medium leading-relaxed mb-auto text-lg">Stop making notes from scratch. Access meticulously designed, color-coded revision notes and formula sheets.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="pro-card p-10 reveal-up delay-200 flex flex-col min-h-[350px] group">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-8 icon-float text-brandCyan">
+                            <i data-lucide="target" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-3xl text-white mb-4">Live Mock Matrix</h3>
+                        <p class="text-textSecondary font-medium leading-relaxed mb-auto text-lg">Real-time state ranking. 150 questions, strict timing, exact pattern. Know your rank before you sit for the exam.</p>
+                    </div>
+
+                    <!-- Card 4 (Wide) -->
+                    <div class="pro-card p-10 reveal-up md:col-span-2 flex flex-col bg-gradient-to-br from-[#0F1423] to-[#0A0D16] group overflow-hidden">
+                        <div class="absolute right-0 top-0 w-[400px] h-[400px] bg-brandBlue/10 blur-[80px] rounded-full pointer-events-none group-hover:bg-brandBlue/20 transition-colors"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-8 icon-float text-indigo-400">
+                                <i data-lucide="database" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-3xl text-white mb-4">Massive PYQ Database</h3>
+                            <p class="text-textSecondary font-medium leading-relaxed mb-8 max-w-xl text-lg">The secret to cracking SSUHS is understanding the question trend. Access heavily categorized Previous Year Questions with detailed step-by-step solutions.</p>
+                            <div class="flex flex-wrap gap-3 mt-auto">
+                                <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs font-bold uppercase tracking-wider">Trend Analysis</span>
+                                <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs font-bold uppercase tracking-wider">Video Solutions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="pro-card p-10 reveal-up delay-100 flex flex-col min-h-[350px] bg-brandBlue text-white border-none group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col h-full">
+                            <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center mb-8 icon-float text-white">
+                                <i data-lucide="users" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-3xl text-white mb-4">Expert Mentorship</h3>
+                            <p class="text-white/90 font-medium leading-relaxed mb-auto text-lg">Direct access to private chat groups for doubt resolution and strategy guidance from experts who have cracked it.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PLATFORM & APP SHOWCASE -->
+        <section id="platform" class="py-32 px-6 overflow-hidden bg-[#0A0D16] border-y border-panelBorder">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+                
+                <!-- App Mockup Visual -->
+                <div class="reveal-up order-2 lg:order-1 relative w-full max-w-[360px] mx-auto animate-float">
+                    <!-- Dynamic Glow -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brandBlue to-brandIndigo blur-[80px] opacity-40 rounded-full"></div>
+                    
+                    <div class="app-mockup h-[740px] p-3 flex flex-col relative z-10">
+                        <div class="app-notch"></div>
+                        
+                        <!-- UI Area -->
+                        <div class="flex-1 bg-[#06080F] rounded-[30px] overflow-hidden flex flex-col pt-14 px-5">
+                            
+                            <!-- Header -->
+                            <div class="flex justify-between items-center mb-8">
+                                <div>
+                                    <p class="text-[10px] text-textSecondary uppercase font-bold tracking-widest mb-1">Welcome back</p>
+                                    <p class="font-display font-bold text-white text-lg">Aspirant 2026</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brandCyan to-brandBlue p-[2px]">
+                                    <div class="w-full h-full bg-[#06080F] rounded-full flex items-center justify-center">
+                                        <i data-lucide="user" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Big Course Card -->
+                            <div class="bg-gradient-to-br from-panelBg to-[#1a1f35] border border-panelBorder rounded-2xl p-6 mb-8 relative overflow-hidden shadow-2xl">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-brandBlue/30 blur-2xl rounded-full"></div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/50 text-[10px] text-white font-bold uppercase tracking-widest mb-5 backdrop-blur-md border border-white/10">
+                                    <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div> Live Batch
+                                </div>
+                                <h3 class="font-display font-bold text-white text-2xl leading-tight mb-8">SSUHS + AIIMS <br> Master Prep</h3>
+                                
+                                <div class="flex justify-between items-end text-xs text-textSecondary font-bold mb-2">
+                                    <span>Syllabus Progress</span>
+                                    <span class="text-white text-xl font-display font-black">45%</span>
+                                </div>
+                                <div class="w-full bg-black/60 rounded-full h-2 overflow-hidden"><div class="bg-gradient-to-r from-brandCyan to-brandBlue h-full w-[45%] rounded-full"></div></div>
+                            </div>
+
+                            <p class="text-[11px] text-textSecondary font-bold uppercase tracking-widest mb-4">Today's Schedule</p>
+
+                            <!-- List -->
+                            <div class="space-y-3 flex-1 overflow-y-auto no-scrollbar pb-32">
+                                <div class="bg-panelBg border border-panelBorder rounded-2xl p-4 flex gap-4 items-center">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20"><i data-lucide="play" class="w-5 h-5 text-blue-400 ml-1"></i></div>
+                                    <div><p class="text-white text-sm font-bold">Physics: Optics</p><p class="text-[10px] text-textSecondary font-medium mt-1 uppercase tracking-wider">Video • 45m left</p></div>
+                                </div>
+                                <div class="bg-panelBg border border-panelBorder rounded-2xl p-4 flex gap-4 items-center">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center border border-purple-500/20"><i data-lucide="file-text" class="w-5 h-5 text-purple-400"></i></div>
+                                    <div><p class="text-white text-sm font-bold">Organic Notes</p><p class="text-[10px] text-textSecondary font-medium mt-1 uppercase tracking-wider">PDF • 12 Pages</p></div>
+                                </div>
+                                <div class="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex gap-4 items-center relative overflow-hidden">
+                                    <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center border border-red-500/30"><i data-lucide="timer" class="w-5 h-5 text-red-400"></i></div>
+                                    <div class="relative z-10"><p class="text-white text-sm font-bold">Live Grand Test</p><p class="text-[10px] text-red-400 font-bold mt-1 uppercase tracking-wider">Starts 5:00 PM</p></div>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Nav Bar -->
+                            <div class="absolute bottom-6 left-6 right-6 bg-[#0B0E17]/95 backdrop-blur-2xl border border-panelBorder p-5 rounded-3xl flex justify-around items-center z-20 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+                                <div class="flex flex-col items-center gap-1.5"><i data-lucide="home" class="w-5 h-5 text-brandCyan"></i><span class="text-[9px] text-brandCyan font-bold uppercase">Home</span></div>
+                                <div class="flex flex-col items-center gap-1.5"><i data-lucide="book-open" class="w-5 h-5 text-textSecondary"></i><span class="text-[9px] text-textSecondary font-bold uppercase">Learn</span></div>
+                                <div class="flex flex-col items-center gap-1.5"><i data-lucide="bar-chart-2" class="w-5 h-5 text-textSecondary"></i><span class="text-[9px] text-textSecondary font-bold uppercase">Test</span></div>
+                                <div class="flex flex-col items-center gap-1.5"><i data-lucide="message-square" class="w-5 h-5 text-textSecondary"></i><span class="text-[9px] text-textSecondary font-bold uppercase">Chat</span></div>
+                            </div>
+                            
+                            <div class="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#06080F] to-transparent pointer-events-none z-10"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="reveal-up order-1 lg:order-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-white/10 text-white text-[10px] font-bold uppercase tracking-widest mb-6">
+                        Cross-Platform Sync
+                    </div>
+                    <h2 class="font-display font-extrabold text-5xl md:text-6xl text-white leading-tight mb-8">
+                        Study seamlessly.<br>
+                        <span class="text-gradient-primary">Anywhere.</span>
+                    </h2>
+                    <p class="text-textSecondary text-lg font-medium leading-relaxed mb-10 max-w-lg">
+                        Built on enterprise-grade architecture. Study on Android, iOS, or via our web portal on your PC. Your progress and live classes sync instantly across all devices.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Android -->
+                        <a href="https://clpcarroll.page.link/7ksT" target="_blank" class="pro-card p-6 flex items-center justify-between group cursor-pointer block hover:border-white/20">
+                            <div class="flex items-center gap-6">
+                                <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-brandBlue/20 group-hover:border-brandBlue/30 transition-colors"><i data-lucide="smartphone" class="w-6 h-6 text-white group-hover:text-brandBlue transition-colors"></i></div>
+                                <div>
+                                    <p class="text-[10px] text-textSecondary uppercase font-bold tracking-widest mb-1">Native App</p>
+                                    <p class="text-white font-bold text-xl">Google Play Store</p>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><i data-lucide="arrow-right" class="w-5 h-5 text-white"></i></div>
+                        </a>
+
+                        <!-- iOS -->
+                        <div class="pro-card p-6">
+                            <a href="https://apps.apple.com/us/app/classplus/id1324522260" target="_blank" class="flex items-center justify-between group cursor-pointer mb-5">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors"><i data-lucide="apple" class="w-6 h-6 text-white group-hover:text-black fill-current transition-colors"></i></div>
+                                    <div>
+                                        <p class="text-[10px] text-textSecondary uppercase font-bold tracking-widest mb-1">Download 'Classplus'</p>
+                                        <p class="text-white font-bold text-xl">Apple App Store</p>
+                                    </div>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors"><i data-lucide="arrow-right" class="w-5 h-5 text-white"></i></div>
+                            </a>
+                            <div class="bg-siteBg border border-panelBorder p-4 flex justify-between items-center rounded-xl">
+                                <span class="text-xs text-textSecondary font-semibold uppercase tracking-wider">Mandatory Org Code:</span>
+                                <span class="text-black bg-white font-bold tracking-[0.2em] text-sm px-4 py-1.5 rounded-lg shadow-lg">BXJNBY</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. PRICING SECTION (Value Stack) -->
+        <section id="pricing" class="py-32 px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="reveal-up mb-16">
+                    <h2 class="font-display font-extrabold text-5xl md:text-6xl text-white mb-6">Invest in your <span class="text-brandCyan">Future.</span></h2>
+                    <p class="text-textSecondary font-medium text-lg max-w-2xl mx-auto">Get absolute access to the entire ecosystem until exam day. No hidden fees. No recurring charges.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch text-left">
+                    
+                    <!-- Value Stack (Left) -->
+                    <div class="lg:col-span-5 reveal-up pro-card p-8 flex flex-col justify-center">
+                        <h3 class="text-white font-bold text-xl mb-8">What you're actually getting:</h3>
+                        
+                        <div class="space-y-6 flex-1">
+                            <div class="flex justify-between items-center border-b border-panelBorder pb-4">
+                                <span class="text-textSecondary font-medium">Complete Video Masterclasses</span>
+                                <span class="text-white font-bold">₹5,000 value</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-panelBorder pb-4">
+                                <span class="text-textSecondary font-medium">Live State-Level Mock Tests</span>
+                                <span class="text-white font-bold">₹1,500 value</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-panelBorder pb-4">
+                                <span class="text-textSecondary font-medium">Topper's PDF Notes & PYQs</span>
+                                <span class="text-white font-bold">₹1,000 value</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-panelBorder pb-4">
+                                <span class="text-textSecondary font-medium">Direct Expert Mentorship</span>
+                                <span class="text-white font-bold">₹500 value</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-8 pt-4">
+                            <span class="text-white font-display font-bold text-xl">Total Real Value</span>
+                            <span class="text-red-400 font-display font-bold text-2xl line-through">₹8,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Actual Pricing (Right) -->
+                    <div class="lg:col-span-7 reveal-up delay-100 pro-card p-8 md:p-12 relative overflow-hidden flex flex-col justify-center border-brandCyan/30">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-brandBlue to-brandCyan text-white text-[10px] font-bold px-6 py-2 rounded-bl-2xl uppercase tracking-widest shadow-lg z-20">
+                            Launch Offer Active
+                        </div>
+
+                        <h3 class="text-3xl font-display font-bold text-white mb-8 mt-4 uppercase tracking-wide relative z-10">SSUHS + AIIMS 2026 Batch</h3>
+                        
+                        <div class="mb-10 relative z-10">
+                            <div class="absolute top-1/2 left-0 -translate-y-1/2 w-48 h-48 bg-brandCyan/20 blur-[80px] rounded-full pointer-events-none"></div>
+                            <div class="flex items-start">
+                                <span class="text-4xl font-bold mt-3 mr-2 text-slate-400">₹</span>
+                                <span class="font-display text-[6rem] md:text-[8rem] font-black tracking-tighter text-white leading-none">1,499</span>
+                            </div>
+                            <p class="text-brandCyan text-xs font-bold mt-6 bg-brandCyan/10 inline-block px-4 py-2 rounded-lg border border-brandCyan/20 uppercase tracking-widest">One-time fee • Validity till Exam</p>
+                        </div>
+
+                        <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/courses/820872" target="_blank" class="btn-gradient w-full py-6 rounded-xl font-bold text-xl block text-center shadow-[0_0_40px_rgba(6,182,212,0.3)] relative z-10 hover:scale-[1.02] transition-transform duration-300">
+                            Enroll Now & Secure Seat
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FAQ -->
+        <section class="py-32 max-w-4xl mx-auto px-6">
+            <h2 class="reveal-up font-display font-extrabold text-4xl md:text-5xl text-white mb-16 text-center">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="reveal-up pro-card overflow-hidden">
+                    <button class="faq-toggle w-full p-6 md:p-8 flex justify-between items-center text-left group">
+                        <span class="font-bold text-lg md:text-xl text-slate-200 group-hover:text-white transition-colors pr-4">Does it cover Nursing & Paramedical?</span>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-brandBlue/20 transition-colors border border-white/10">
+                            <i data-lucide="plus" class="w-5 h-5 text-textSecondary group-hover:text-brandCyan transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-body">
+                        <div class="px-6 md:px-8 pb-8 text-textSecondary text-base leading-relaxed font-medium border-t border-white/5 pt-6 mt-2">
+                            Yes. SSUHS conducts a <strong>Single Master Exam (CEE)</strong> for B.Sc Nursing, Pharmacy, BPT, B.Optometry, MRIT, MLT, and all paramedical degrees. The PCB syllabus is identical. This course covers everything for that unified exam.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-up pro-card overflow-hidden">
+                    <button class="faq-toggle w-full p-6 md:p-8 flex justify-between items-center text-left group">
+                        <span class="font-bold text-lg md:text-xl text-slate-200 group-hover:text-white transition-colors pr-4">Is this helpful for AIIMS or MNS?</span>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-brandBlue/20 transition-colors border border-white/10">
+                            <i data-lucide="plus" class="w-5 h-5 text-textSecondary group-hover:text-brandCyan transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-body">
+                        <div class="px-6 md:px-8 pb-8 text-textSecondary text-base leading-relaxed font-medium border-t border-white/5 pt-6 mt-2">
+                            Absolutely. The conceptual depth of our masterclasses makes this course a powerful tool to crack national-level exams like AIIMS B.Sc Nursing and Military Nursing Service (MNS).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-up pro-card overflow-hidden">
+                    <button class="faq-toggle w-full p-6 md:p-8 flex justify-between items-center text-left group">
+                        <span class="font-bold text-lg md:text-xl text-slate-200 group-hover:text-white transition-colors pr-4">Are males eligible for Nursing?</span>
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 group-hover:bg-brandBlue/20 transition-colors border border-white/10">
+                            <i data-lucide="plus" class="w-5 h-5 text-textSecondary group-hover:text-brandCyan transition-transform duration-300"></i>
+                        </div>
+                    </button>
+                    <div class="faq-body">
+                        <div class="px-6 md:px-8 pb-8 text-textSecondary text-base leading-relaxed font-medium border-t border-white/5 pt-6 mt-2">
+                            Govt B.Sc Nursing seats are mainly for females. Males are fully eligible for Private Nursing Colleges through this exam. For B.Pharm and Paramedical, there is no gender restriction.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-40 px-6 border-t border-panelBorder relative overflow-hidden bg-panelBg">
+             <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brandBlue/20 blur-[150px] rounded-full pointer-events-none z-0"></div>
+             <div class="bg-grid-complex opacity-50"></div>
+             
+             <div class="max-w-4xl mx-auto text-center relative z-10">
+                <h2 class="reveal-up font-display font-black text-5xl md:text-7xl text-white mb-8 leading-tight">
+                    Start Your <br><span class="text-gradient-primary">Journey Today.</span>
+                </h2>
+                <p class="reveal-up text-textSecondary text-xl mb-12">The most advanced preparation ecosystem is waiting for you.</p>
+                
+                <div class="reveal-up flex justify-center">
+                    <a href="https://classplusapp.com/w/whitecoat-achievers-bxjnby/courses/820872" target="_blank" class="btn-gradient px-14 py-6 rounded-full font-bold text-xl flex items-center gap-3 shadow-[0_0_50px_rgba(6,182,212,0.4)]">
+                        Enter The Portal <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    </a>
+                </div>
+             </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-panelBorder bg-siteBg relative z-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brandCyan to-brandIndigo flex items-center justify-center shadow-lg">
+                    <i data-lucide="stethoscope" class="w-6 h-6 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-2xl text-white leading-none">Whitecoat.</span>
+                    <span class="text-[10px] font-bold text-textSecondary uppercase tracking-widest mt-1">Premium Platform</span>
+                </div>
+            </div>
+            
+            <div class="flex gap-8 text-xs font-bold text-textSecondary uppercase tracking-wider">
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Refunds</a>
+            </div>
+
+            <p class="text-slate-600 text-xs font-bold uppercase tracking-wider">
+                &copy; 2026 Achievers.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/917002481990" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 md:p-5 rounded-full shadow-[0_10px_40px_rgba(37,211,102,0.4)] hover:-translate-y-2 transition-all duration-300 flex items-center justify-center border border-white/20 group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" class="group-hover:scale-110 transition-transform">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- Core Interactive Logic -->
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Animated Number Counters
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // The lower the slower
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText.replace(/,/g, '');
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc).toLocaleString();
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // 3. Reveal Animations & Trigger Counters
+        let countersTriggered = false;
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Check if the intersecting element contains counters
+                    if (!countersTriggered && entry.target.querySelector('.counter')) {
+                        animateCounters();
+                        countersTriggered = true;
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+
+        // 4. Smart Floating Navbar
+        const navWrapper = document.getElementById('nav-wrapper');
+        const navInner = navWrapper.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navWrapper.classList.remove('top-6', 'w-[95%]', 'max-w-6xl');
+                navWrapper.classList.add('top-4', 'w-[90%]', 'max-w-5xl');
+                navInner.classList.replace('bg-panelBg/80', 'bg-panelBg/95');
+                navInner.classList.add('shadow-[0_20px_40px_rgba(0,0,0,0.8)]');
+            } else {
+                navWrapper.classList.add('top-6', 'w-[95%]', 'max-w-6xl');
+                navWrapper.classList.remove('top-4', 'w-[90%]', 'max-w-5xl');
+                navInner.classList.replace('bg-panelBg/95', 'bg-panelBg/80');
+                navInner.classList.remove('shadow-[0_20px_40px_rgba(0,0,0,0.8)]');
+            }
+        });
+
+        // 5. FAQ Accordion
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const answer = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                const isOpen = answer.classList.contains('open');
+
+                // Close all others
+                document.querySelectorAll('.faq-body').forEach(a => a.classList.remove('open'));
+                document.querySelectorAll('.faq-toggle i').forEach(i => i.style.transform = 'rotate(0deg)');
+
+                if (!isOpen) {
+                    answer.classList.add('open');
+                    icon.style.transform = 'rotate(45deg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
